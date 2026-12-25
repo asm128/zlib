@@ -16,7 +16,7 @@
 #include "zlib.h"
 #include "ioapi.h"
 #include "iowin32.h"
-#include <winapifamily.h>
+
 #ifndef INVALID_HANDLE_VALUE
 #define INVALID_HANDLE_VALUE (0xFFFFFFFF)
 #endif
@@ -27,7 +27,7 @@
 
 
 // see Include/shared/winapifamily.h in the Windows Kit
-#if defined(WINAPI_FAMILY_ONE_PARTITION) && !defined(IOWIN32_USING_WINRT_API)
+#if defined(WINAPI_FAMILY_PARTITION) && (!(defined(IOWIN32_USING_WINRT_API)))
 #if WINAPI_FAMILY_ONE_PARTITION(WINAPI_FAMILY, WINAPI_PARTITION_APP)
 #define IOWIN32_USING_WINRT_API 1
 #endif
